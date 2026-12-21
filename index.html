@@ -1375,6 +1375,11 @@ footer .fine { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-t
     await onUser(data.session?.user || null);
     hideSplash();
     const dl = +(new URLSearchParams(location.search).get("m") || (location.hash.match(/m=(\d+)/) || [])[1] || 0);
+    // Messenger/Facebook доторх хөтчөөр орвол сайтыг шууд Chrome-оор нээнэ (табд 1 удаа автоматаар, дараа нь цонхоор)
+    if (isAndroidInApp() && !isNativeApp()) {
+      let first = true; try { first = !sessionStorage.getItem("zb.iabAuto"); sessionStorage.setItem("zb.iabAuto", "1"); } catch {}
+      showChromeDlg(dl || 0, "Facebook / Messenger дотор кино тоглохгүй тул <b>Chrome</b>-оор нээж байна. Нээгдэхгүй бол доорх товчийг дарна уу.", first);
+    }
     if (dl && state.movies.some((x) => x.id === dl)) openMovie(dl);
     // Сайтад ороход 3 секундын дараа багцын үнийг харуулна (табд 1 удаа; эрхтэй хүнд, кино шууд нээсэн үед харуулахгүй)
     setTimeout(() => {
