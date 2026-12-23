@@ -388,6 +388,13 @@ footer .fine { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-t
 .su-cta-s{margin-top:10px;font-size:13px;opacity:.8}
 @keyframes suPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
 @media (prefers-reduced-motion:reduce){.su-cta-btn{animation:none}}
+
+.au-big{font-size:17px;font-weight:800;padding:15px}
+.pin-box{text-align:center;font-size:26px;letter-spacing:.5em;padding:14px 10px}
+.au-link{display:block;width:100%;margin:14px 0 0;background:none;border:0;color:inherit;font:inherit;font-size:15px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.au-link.dim{opacity:.65;text-decoration:none}
+.g-alt{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:16px}
+.g-alt .g-logo{width:18px;height:18px}
 </style>
 </head>
 <body>
@@ -511,68 +518,57 @@ footer .fine { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-t
 <dialog id="authDlg" aria-labelledby="aTitle">
   <div class="auth">
     <img class="logo" src="img/logo-header.png" alt="Zobo">
-    <h2 id="aTitle">Нэвтрэх</h2>
-    <p class="note" id="authHint">Кино үзэхийн тулд нэвтэрнэ үү.</p>
-    <div class="su-cta" id="suCta">
-      <div class="su-cta-t">🆕 Анх удаа орж байна уу?</div>
-      <button class="su-cta-btn" type="button" id="toSignupTop">✨ БҮРТГҮҮЛЭХ<small>Утас + 4 оронтой PIN · үнэгүй · 30 секунд</small></button>
-      <div class="su-cta-s">Бүртгэлтэй бол доороос нэвтэрнэ үү ↓</div>
-    </div>
-    <button class="btn wide" type="button" id="googleBtn">
-      <svg class="g-logo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
-      Google-ээр нэвтрэх
-    </button>
+    <h2 id="aTitle">Нэвтрэх эсвэл бүртгүүлэх</h2>
+    <p class="note" id="authHint">Утасны дугаараа оруулна уу. Бүртгэлгүй бол шинээр үүснэ.</p>
     <div id="phoneBlock">
-      <div class="or">эсвэл утсаар</div>
-      <form id="phoneForm" novalidate style="margin-top:14px">
+      <form id="phoneForm" novalidate style="margin-top:6px">
         <label for="phone">Утасны дугаар
-          <span class="phone-row"><span class="cc">+976</span><input id="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="9911 2233" maxlength="9"></span>
+          <span class="phone-row"><span class="cc">+976</span><input id="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="9876****" maxlength="9"></span>
         </label>
-        <label for="pin" style="margin-top:10px">4 оронтой PIN код
-          <input id="pin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="4" placeholder="••••">
+        <div style="height:12px"></div>
+        <button class="btn primary wide au-big" type="submit" id="contBtn">Үргэлжлүүлэх</button>
+      </form>
+      <form id="pinForm" novalidate hidden>
+        <input id="pin" class="pin-box" type="password" inputmode="numeric" autocomplete="current-password" maxlength="4" placeholder="••••" aria-label="4 оронтой PIN код">
+        <div style="height:12px"></div>
+        <button class="btn primary wide au-big" type="submit" id="pinLoginBtn">Нэвтрэх</button>
+        <button class="au-link" type="button" id="sendCodeBtn">PIN кодоо мартсан</button>
+        <button class="au-link dim" type="button" data-other-phone>Өөр дугаараар нэвтрэх</button>
+      </form>
+      <form id="signupForm" novalidate hidden>
+        <label for="suPin1">4 оронтой PIN код зохиох
+          <input id="suPin1" class="pin-box" type="password" inputmode="numeric" autocomplete="new-password" maxlength="4" placeholder="••••">
         </label>
-        <div style="height:10px"></div>
-        <button class="btn primary wide" type="submit" id="pinLoginBtn">Нэвтрэх</button>
-        <button class="btn wide" type="button" id="toSignup" style="margin-top:10px;border:0;color:#fff;background:linear-gradient(135deg,#ff8a1f,#ff4d4d);font-weight:900;font-size:17px;padding:14px">✨ Бүртгэл үүсгэх <small style="display:block;font-weight:600;font-size:12px;opacity:.8">Анх удаа бол энд дарна уу</small></button>
-        <button class="btn wide sms-btn" type="button" id="sendCodeBtn" style="margin-top:8px">📩 PIN мартсан <small style="display:block;font-weight:600;font-size:12px;opacity:.8">SMS код авч шинэ PIN үүсгэх</small></button>
+        <label for="suPin2" style="margin-top:10px">PIN кодоо давтана уу
+          <input id="suPin2" class="pin-box" type="password" inputmode="numeric" autocomplete="new-password" maxlength="4" placeholder="••••">
+        </label>
+        <div style="height:12px"></div>
+        <button class="btn primary wide au-big" type="submit" id="suBtn">Бүртгүүлээд нэвтрэх</button>
+        <button class="au-link dim" type="button" data-other-phone>Өөр дугаараар нэвтрэх</button>
       </form>
       <form id="codeForm" novalidate hidden>
         <label for="code">SMS-ээр ирсэн 6 оронтой код
-          <input id="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••">
+          <input id="code" class="pin-box" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••">
         </label>
-        <div style="height:10px"></div>
-        <div class="actions">
-          <button class="btn primary" type="submit">Баталгаажуулах</button>
-          <button class="btn ghost" type="button" id="changePhone">Дугаар солих</button>
-        </div>
-      </form>
-      <form id="signupForm" novalidate hidden>
-        <p class="note" style="margin:0 0 8px">Утасны дугаараа оруулаад өөрийн 4 оронтой PIN кодыг зохиогоорой. Дараа нь дугаар + PIN-ээр нэвтэрнэ.</p>
-        <label for="suPhone">Утасны дугаар
-          <span class="phone-row"><span class="cc">+976</span><input id="suPhone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="9911 2233" maxlength="9"></span>
-        </label>
-        <label for="suPin1" style="margin-top:10px">4 оронтой PIN код зохиох
-          <input id="suPin1" type="password" inputmode="numeric" autocomplete="new-password" maxlength="4" placeholder="••••">
-        </label>
-        <label for="suPin2" style="margin-top:10px">PIN кодоо давтана уу
-          <input id="suPin2" type="password" inputmode="numeric" autocomplete="new-password" maxlength="4" placeholder="••••">
-        </label>
-        <div style="height:10px"></div>
-        <button class="btn primary wide" type="submit" id="suBtn">Бүртгүүлээд нэвтрэх</button>
-        <button class="btn ghost wide" type="button" id="toLogin" style="margin-top:8px">← Бүртгэлтэй бол нэвтрэх</button>
+        <div style="height:12px"></div>
+        <button class="btn primary wide au-big" type="submit">Баталгаажуулах</button>
+        <button class="au-link dim" type="button" data-other-phone>Өөр дугаараар нэвтрэх</button>
       </form>
       <form id="pinSetForm" novalidate hidden>
-        <p class="note" style="margin:0 0 8px">Дараагийн удаа SMS хүлээлгүй, дугаар + PIN кодоор шууд нэвтэрнэ.</p>
         <label for="pin1">Шинэ 4 оронтой PIN код
-          <input id="pin1" type="password" inputmode="numeric" autocomplete="new-password" maxlength="4" placeholder="••••">
+          <input id="pin1" class="pin-box" type="password" inputmode="numeric" autocomplete="new-password" maxlength="4" placeholder="••••">
         </label>
         <label for="pin2" style="margin-top:10px">PIN кодоо давтана уу
-          <input id="pin2" type="password" inputmode="numeric" autocomplete="new-password" maxlength="4" placeholder="••••">
+          <input id="pin2" class="pin-box" type="password" inputmode="numeric" autocomplete="new-password" maxlength="4" placeholder="••••">
         </label>
-        <div style="height:10px"></div>
-        <button class="btn primary wide" type="submit" id="pinSaveBtn">PIN хадгалах</button>
+        <div style="height:12px"></div>
+        <button class="btn primary wide au-big" type="submit" id="pinSaveBtn">PIN хадгалах</button>
       </form>
     </div>
+    <button class="au-link dim g-alt" type="button" id="googleBtn">
+      <svg class="g-logo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
+      Google-ээр нэвтрэх
+    </button>
     <div class="msg" id="authMsg" role="status"></div>
     <button class="btn ghost" type="button" data-close>Болих</button>
   </div>
@@ -1225,12 +1221,24 @@ footer .fine { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-t
   const PHONE = !!cfg.PHONE_LOGIN;
   $("#phoneBlock").hidden = !PHONE;
   function authMsg(text, kind = "") { const m = $("#authMsg"); m.textContent = text; m.className = "msg " + kind; }
+  const AUTH_FORMS = ["phoneForm", "pinForm", "signupForm", "codeForm", "pinSetForm"];
+  const fmtPhone = (d) => d.replace(/^(\d{4})(\d{4})$/, "$1 $2");
+  function authStep(id, title, hint) {
+    AUTH_FORMS.forEach((f) => { $("#" + f).hidden = f !== id; });
+    $("#googleBtn").hidden = id !== "phoneForm";
+    if (title) $("#aTitle").textContent = title;
+    if (hint != null) $("#authHint").textContent = hint;
+    authMsg("");
+    const first = $("#" + id).querySelector("input"); if (first) setTimeout(() => first.focus(), 50);
+  }
+  const STEP1 = () => authStep("phoneForm", "Нэвтрэх эсвэл бүртгүүлэх", "Утасны дугаараа оруулна уу. Бүртгэлгүй бол шинээр үүснэ.");
   function openAuth(hint) {
-    authMsg(""); $("#phoneForm").hidden = false; $("#signupForm").hidden = true; $("#codeForm").hidden = true; $("#pinSetForm").hidden = true; $("#googleBtn").hidden = false; $("#suCta").hidden = false; $("#pin").value = "";
-    $("#authHint").textContent = hint || "Кино үзэхийн тулд нэвтэрнэ үү.";
+    $("#pin").value = ""; STEP1();
+    if (hint) $("#authHint").textContent = hint + " Утасны дугаараа оруулна уу.";
     if ($("#movieDlg").open) $("#movieDlg").close();
     $("#authDlg").showModal();
   }
+  document.querySelectorAll("[data-other-phone]").forEach((b) => b.addEventListener("click", () => { $("#phone").value = ""; STEP1(); }));
   $("#googleBtn").addEventListener("click", async () => {
     if (!sb) return; authMsg("Google руу шилжиж байна…");
     const { error } = await sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: location.origin + location.pathname } });
@@ -1241,22 +1249,31 @@ footer .fine { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-t
   const phoneDigits = () => { const d = $("#phone").value.replace(/\D/g, ""); return /^[6-9]\d{7}$/.test(d) ? d : null; };
   $("#phoneForm").addEventListener("submit", async (e) => {
     e.preventDefault(); const digits = phoneDigits();
-    if (!digits) { authMsg("8 оронтой утасны дугаараа оруулна уу.", "err"); return; }
-    const pin = $("#pin").value.replace(/\D/g, "");
-    if (pin.length !== 4) { authMsg("4 оронтой PIN кодоо оруулна уу. Анх удаа бол өөрийн сонгосон 4 оронтой PIN-ээ бичнэ.", "err"); $("#pin").focus(); return; }
-    state.phone = "+976" + digits; $("#pinLoginBtn").disabled = true; authMsg("Нэвтэрч байна…");
-    const { error } = await sb.auth.signInWithPassword({ phone: state.phone, password: pinPw(pin) });
-    if (!error) { $("#pinLoginBtn").disabled = false; $("#authDlg").close(); toast("Нэвтэрлээ"); return; }
-    $("#pinLoginBtn").disabled = false;
-    authMsg("Дугаар эсвэл PIN буруу байна. Анх удаа бол «Бүртгэл үүсгэх», PIN мартсан бол «PIN мартсан» товчийг дарна уу.", "err");
-  });
-  $("#sendCodeBtn").addEventListener("click", (e) => { $("#suCta").hidden = true; }); $("#sendCodeBtn").addEventListener("click", async () => {
-    const digits = phoneDigits();
     if (!digits) { authMsg("8 оронтой утасны дугаараа оруулна уу.", "err"); $("#phone").focus(); return; }
-    state.phone = "+976" + digits; $("#sendCodeBtn").disabled = true; authMsg("Код илгээж байна…");
+    state.phone = "+976" + digits; $("#contBtn").disabled = true; authMsg("Шалгаж байна…");
+    let exists = null;
+    try { const r = await sb.rpc("phone_registered", { p_phone: "976" + digits }); if (!r.error) exists = !!r.data; } catch {}
+    $("#contBtn").disabled = false;
+    if (exists === false) { $("#suPin1").value = $("#suPin2").value = ""; authStep("signupForm", "Шинэ PIN код үүсгэх", `${fmtPhone(digits)} дугаараар бүртгэл үүсгэж байна. Нэвтрэхдээ ашиглах 4 оронтой PIN кодоо зохиоорой.`); return; }
+    $("#pin").value = ""; authStep("pinForm", "PIN кодоо оруулна уу", `${fmtPhone(digits)} дугаараар нэвтэрч байна.`);
+  });
+  $("#pinForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const pin = $("#pin").value.replace(/\D/g, "");
+    if (pin.length !== 4) { authMsg("4 оронтой PIN кодоо оруулна уу.", "err"); $("#pin").focus(); return; }
+    $("#pinLoginBtn").disabled = true; authMsg("Нэвтэрч байна…");
+    const { error } = await sb.auth.signInWithPassword({ phone: state.phone, password: pinPw(pin) });
+    $("#pinLoginBtn").disabled = false;
+    if (!error) { $("#authDlg").close(); toast("Нэвтэрлээ"); return; }
+    $("#pin").value = ""; $("#pin").focus();
+    authMsg("PIN код буруу байна. Мартсан бол «PIN кодоо мартсан» дээр дарж SMS код авна уу.", "err");
+  });
+  $("#sendCodeBtn").addEventListener("click", async () => {
+    if (!state.phone) { STEP1(); return; }
+    $("#sendCodeBtn").disabled = true; authMsg("Код илгээж байна…");
     const { error } = await sb.auth.signInWithOtp({ phone: state.phone }); $("#sendCodeBtn").disabled = false;
     if (error) { authMsg("Код илгээж чадсангүй: " + error.message, "err"); return; }
-    $("#phoneForm").hidden = true; $("#codeForm").hidden = false; $("#code").value = ""; $("#code").focus(); authMsg(`${state.phone} дугаарт код илгээлээ.`, "ok");
+    $("#code").value = ""; authStep("codeForm", "SMS код оруулна уу", `${fmtPhone(state.phone.slice(4))} дугаарт 6 оронтой код илгээлээ.`); authMsg("Код илгээлээ.", "ok");
   });
   $("#codeForm").addEventListener("submit", async (e) => {
     e.preventDefault(); const token = $("#code").value.replace(/\D/g, "");
@@ -1265,8 +1282,7 @@ footer .fine { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-t
     const { error } = await sb.auth.verifyOtp({ phone: state.phone, token, type: "sms" });
     if (error) { state.pinSetting = false; authMsg("Код буруу эсвэл хугацаа нь дууссан.", "err"); return; }
     track("CompleteRegistration", { method: "phone" });
-    $("#codeForm").hidden = true; $("#googleBtn").hidden = true; $("#pinSetForm").hidden = false; $("#pin1").value = $("#pin2").value = ""; $("#pin1").focus();
-    authMsg("Дугаар баталгаажлаа. Одоо PIN кодоо үүсгэнэ үү.", "ok");
+    $("#pin1").value = $("#pin2").value = ""; authStep("pinSetForm", "Шинэ PIN код үүсгэх", "Дугаар баталгаажлаа. Шинэ 4 оронтой PIN кодоо зохиоорой."); authMsg("", "");
   });
   $("#pinSetForm").addEventListener("submit", async (e) => {
     e.preventDefault(); const p1 = $("#pin1").value.replace(/\D/g, ""), p2 = $("#pin2").value.replace(/\D/g, "");
@@ -1280,12 +1296,9 @@ footer .fine { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-t
     state.pinSetting = false; $("#authDlg").close(); toast("PIN хадгалагдлаа. Дараа нь дугаар + PIN-ээр нэвтэрнэ."); runPending();
   });
   const easyPin = (p) => /^(\d)\1{3}$/.test(p) || "0123456789".includes(p) || "9876543210".includes(p);
-  $("#toSignupTop").addEventListener("click", () => { $("#suCta").hidden = true; $("#toSignup").click(); });
-  $("#toSignup").addEventListener("click", () => { const c = $("#suCta"); if (c) c.hidden = true; $("#phoneForm").hidden = true; $("#signupForm").hidden = false; $("#suPhone").value = $("#phone").value; $("#suPin1").value = $("#suPin2").value = ""; authMsg(""); ($("#suPhone").value ? $("#suPin1") : $("#suPhone")).focus(); });
-  $("#toLogin").addEventListener("click", () => { $("#signupForm").hidden = true; $("#phoneForm").hidden = false; $("#suCta").hidden = false; authMsg(""); });
   $("#signupForm").addEventListener("submit", async (e) => {
-    e.preventDefault(); const d = $("#suPhone").value.replace(/\D/g, "");
-    if (!/^[6-9]\d{7}$/.test(d)) { authMsg("8 оронтой утасны дугаараа оруулна уу.", "err"); $("#suPhone").focus(); return; }
+    e.preventDefault(); const d = (state.phone || "").replace(/^\+976/, "");
+    if (!/^[6-9]\d{7}$/.test(d)) { STEP1(); return; }
     const p1 = $("#suPin1").value.replace(/\D/g, ""), p2 = $("#suPin2").value.replace(/\D/g, "");
     if (p1.length !== 4) { authMsg("4 оронтой тоо оруулна уу.", "err"); $("#suPin1").focus(); return; }
     if (p1 !== p2) { authMsg("Хоёр PIN код таарахгүй байна.", "err"); $("#suPin2").focus(); return; }
@@ -1294,10 +1307,9 @@ footer .fine { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-t
     const su = await sb.auth.signUp({ phone: state.phone, password: pinPw(p1), options: { data: { has_pin: true } } });
     $("#suBtn").disabled = false;
     if (!su.error && su.data && su.data.session) { track("CompleteRegistration", { method: "phone_pin" }); $("#authDlg").close(); toast("Бүртгэл үүслээ. Дараа нь дугаар + PIN-ээр нэвтэрнэ."); runPending(); return; }
-    if (su.error && /already|registered|exists/i.test(su.error.message)) { authMsg("Энэ дугаар бүртгэлтэй байна. «← Бүртгэлтэй бол нэвтрэх» дээр дарж PIN-ээрээ нэвтэрнэ үү. PIN мартсан бол «PIN мартсан» товчоор SMS авна.", "err"); return; }
+    if (su.error && /already|registered|exists/i.test(su.error.message)) { $("#pin").value = ""; authStep("pinForm", "PIN кодоо оруулна уу", `${fmtPhone(d)} дугаар бүртгэлтэй байна. PIN кодоороо нэвтэрнэ үү.`); return; }
     authMsg("Бүртгэж чадсангүй" + (su.error ? ": " + su.error.message : "."), "err");
   });
-  $("#changePhone").addEventListener("click", () => { $("#phoneForm").hidden = false; $("#codeForm").hidden = true; authMsg(""); });
   $("#authDlg").addEventListener("close", () => { if (state.pinSetting && state.user) { state.pinSetting = false; toast("PIN үүсгээгүй тул дараа нь SMS кодоор нэвтэрнэ."); runPending(); } });
 
   function renderUser() {
